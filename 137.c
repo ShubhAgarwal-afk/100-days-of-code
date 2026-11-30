@@ -1,27 +1,26 @@
 #include <stdio.h>
 #include <string.h>
 
-enum Menu { ADD, SUBTRACT, MULTIPLY };
+enum Role { ADMIN, USER, GUEST };
 
 int main() {
-    char op[20];
-    int a, b;
-    printf("Enter operation and two numbers: ");
-    scanf("%19s %d %d", op, &a, &b);
+    char input[20];
+    printf("Enter role: ");
+    scanf("%19s", input);
 
-    enum Menu choice;
-    if (strcmp(op, "ADD") == 0) choice = ADD;
-    else if (strcmp(op, "SUBTRACT") == 0) choice = SUBTRACT;
-    else if (strcmp(op, "MULTIPLY") == 0) choice = MULTIPLY;
+    enum Role role;
+    if (strcmp(input, "ADMIN") == 0) role = ADMIN;
+    else if (strcmp(input, "USER") == 0) role = USER;
+    else if (strcmp(input, "GUEST") == 0) role = GUEST;
     else {
-        printf("Invalid operation");
+        printf("Invalid role");
         return 1;
     }
 
-    switch (choice) {
-        case ADD:      printf("%d", a + b); break;
-        case SUBTRACT: printf("%d", a - b); break;
-        case MULTIPLY: printf("%d", a * b); break;
+    switch (role) {
+        case ADMIN: printf("Welcome Admin!"); break;
+        case USER:  printf("Welcome User!");  break;
+        case GUEST: printf("Welcome Guest!"); break;
     }
     return 0;
 }
