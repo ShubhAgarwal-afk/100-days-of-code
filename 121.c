@@ -1,24 +1,24 @@
 #include <stdio.h>
-#include <string.h>
-#include <ctype.h>
 
 int main() {
-    char str[1000];
-    fgets(str, sizeof(str), stdin);
-    str[strcspn(str, "\n")] = '\0';   // remove trailing newline
+    char name[100];
+    int age;
 
-    int newWord = 1;
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (isspace((unsigned char)str[i])) {
-            newWord = 1;
-        } else if (newWord) {
-            str[i] = toupper((unsigned char)str[i]);
-            newWord = 0;
-        } else {
-            str[i] = tolower((unsigned char)str[i]);
-        }
+    printf("Enter name: ");
+    scanf("%99s", name);          // reads one word (up to 99 chars)
+    printf("Enter age: ");
+    scanf("%d", &age);
+
+    FILE *fp = fopen("info.txt", "w");   // "w" creates the file (or overwrites it)
+    if (fp == NULL) {
+        printf("Error: could not create file.");
+        return 1;
     }
 
-    printf("%s\n", str);
+    fprintf(fp, "Name: %s\n", name);
+    fprintf(fp, "Age: %d\n", age);
+    fclose(fp);                          // flush and close
+
+    printf("File created successfully! Data written to info.txt");
     return 0;
 }
